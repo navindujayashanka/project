@@ -1,6 +1,8 @@
 # PhishGuardLens // AI Phishing Threat Lab
 
 **Repository:** https://github.com/navindujayashanka/project  
+**Web Application:** https://phishguardlense.ct.ws  
+**Please Note That there is a vedio in the project drive to install extension. Watch that before setting Up**
 **Event:** CONNEXION '26 — Stage 01 (Cybersecurity & Digital Protection)  
 **Brand / Team:** Swift Studios
 
