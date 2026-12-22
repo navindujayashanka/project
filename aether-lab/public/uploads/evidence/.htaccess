@@ -1,0 +1,5 @@
+# Disable script execution in uploaded evidence images directory
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|php5|php7|php8|phar|sh|pl|py|cgi)$">
+  Require all denied
+</FilesMatch>

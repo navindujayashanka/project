@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard Lens — AegisAI Suite",
+  "short_name": "PhishGuard",
+  "version": "1.0.0",
+  "description": "CONNEXION '26 Stage 01 POC (Swift Studios): fast URL risk hints, read-only webmail warning banners, selection scanning, and SOC triage sync.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://localhost/p1/aegis-web/*",
+    "http://127.0.0.1/p1/aegis-web/*",
+    "https://mail.google.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.office.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PhishGuard Lens — AegisAI Suite",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

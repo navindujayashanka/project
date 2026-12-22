@@ -1,0 +1,26 @@
+<?php
+/**
+ * Copy this file to aether-lab/config/local.php (gitignored) and fill in your
+ * own API keys & database settings. Never commit real keys to version control.
+ */
+return [
+    'db_host' => '127.0.0.1',
+    'db_port' => '3306',
+    'db_name' => 'aether_lab',
+    'db_user' => 'root',
+    'db_pass' => '',
+
+    // Free no-card AI provider keys (optional — heuristics always work offline)
+    'gemini_api_key'     => '', // Google AI Studio key (e.g. AIza...)
+    'groq_api_key'       => '', // GroqCloud key (gsk_...)
+    'openrouter_api_key' => '', // OpenRouter key (sk-or-...)
+
+    // 32-byte base64 key for AES-256-GCM encryption at rest:
+    // Generate via: php -r "echo base64_encode(random_bytes(32));"
+    'enc_key' => '',
+
+    // Comma-separated 32-char Chrome extension IDs
+    'extension_ids' => '',
+    // Dev-only toggle for unpacked extension demos (set '0' in production)
+    'cors_dev_allow_extensions' => '1',
+];

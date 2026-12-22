@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PhishGuardLens</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; width: 356px; padding: 14px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0,240,255,0.16), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(139,92,246,0.16), transparent 55%),
+        #050508;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .hidden { display: none !important; }
+    .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .brand { font-weight: 700; letter-spacing: 0.06em; font-size: 13px; color: #fff; }
+    .tag { font-family: ui-monospace, monospace; font-size: 10px; color: #00f0ff; }
+    .card {
+      background: rgba(12,12,20,0.86); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .title { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .muted { font-size: 11px; color: #94a3b8; line-height: 1.4; }
+    .url { font-family: ui-monospace, monospace; font-size: 10px; color: #00f0ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+    textarea, input[type="url"] {
+      width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(5,5,8,0.88); color: #f1f5f9; padding: 8px; font-size: 11px; margin-bottom: 8px; font-family: inherit;
+    }
+    textarea { resize: none; }
+    .row { display: flex; gap: 6px; }
+    button {
+      flex: 1; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06); color: #e2e8f0; padding: 7px 10px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    button:hover { border-color: rgba(0,240,255,0.45); }
+    button.primary {
+      background: linear-gradient(135deg, rgba(0,240,255,0.24), rgba(139,92,246,0.34));
+      border-color: rgba(0,240,255,0.55); color: #fff;
+    }
+    button.danger {
+      background: rgba(244,63,94,0.16);
+      border-color: rgba(244,63,94,0.5); color: #fda4af;
+    }
+    .shot-preview {
+      width: 100%; max-height: 110px; object-fit: cover;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); margin-bottom: 8px;
+    }
+    .result-box {
+      font-size: 11px; padding: 8px; border-radius: 10px; margin-top: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(0,240,255,0.25);
+    }
+    .gear { flex: 0 0 auto; padding: 4px 8px; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">PhishGuardLens <span class="tag">// SHIELD</span></div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="syncState" class="tag">CHECKING</span>
+      <button id="toggleCfgBtn" class="gear" type="button" title="Server URL">URL</button>
+    </div>
+  </div>
+
+  <!-- Server URL Settings (portable across PCs) -->
+  <div id="cfgCard" class="card hidden">
+    <div class="title">Backend API URL</div>
+    <input id="apiBaseInput" type="url" placeholder="http://localhost/p1/aether-lab/api" />
+    <div class="row">
+      <button id="saveCfgBtn" class="primary" type="button">Save &amp; Reconnect</button>
+    </div>
+  </div>
+
+  <!-- First-Time Login Gate (auto-synced with localhost website session) -->
+  <div id="loginGate" class="card hidden">
+    <div class="title">Sign In to Sync AETHER Shield</div>
+    <div class="muted" style="margin-bottom:10px;">
+      Log in or register on the main AETHER website once—this extension automatically links to your account and saves every scan &amp; screenshot.
+    </div>
+    <div class="row">
+      <button id="openLoginBtn" class="primary" type="button">Sign In / Register</button>
+      <button id="recheckAuthBtn" type="button">I Logged In</button>
+    </div>
+  </div>
+
+  <!-- Authenticated Workspace -->
+  <div id="mainWorkspace" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="title" id="userLabel">Synced Account</div>
+        <span class="tag" id="ruleCount">0 blocked</span>
+      </div>
+      <div class="url" id="tabUrl">Active tab</div>
+    </div>
+
+    <div class="card">
+      <div class="title">Scan or Report Current Page</div>
+      <div class="row" style="margin-bottom:8px;">
+        <button id="captureBtn" type="button">Capture Screenshot</button>
+        <button id="grabTextBtn" type="button">Grab Selection</button>
+      </div>
+      <img id="shotPreview" class="shot-preview hidden" alt="Captured page screenshot" />
+      <textarea id="descInput" rows="2" placeholder="Describe suspicious text, fake login, or paste a link…"></textarea>
+      <div class="row">
+        <button id="scanBtn" class="primary" type="button">AI Scan</button>
+        <button id="reportBlockBtn" class="danger" type="button">Report &amp; Block</button>
+      </div>
+      <div id="scanOut" class="result-box hidden"></div>
+    </div>
+
+    <div class="row">
+      <button id="openDashBtn" type="button">Open Dashboard</button>
+      <button id="refreshBtn" type="button">Sync Blocklist</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
