@@ -2,7 +2,8 @@
 
 ## 1. Project Title & Team Details
 - **Project Title:** PhishGuardLens (with PhishGuardLens Manifest V3 Extension)
-- **Event:** CONNEXION '26 — Stage 01 (Theme: Cybersecurity & Digital Protection)
+- **GitHub Repository:** https://github.com/navindujayashanka/project
+- **Event:** CONNEXION '26 — Stage 01 (Cybersecurity & Digital Protection)
 - **Team / Brand:** Swift Studios *(Add full member names, student IDs, and roles here before final upload)*
 
 ---
